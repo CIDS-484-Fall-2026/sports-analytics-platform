@@ -5,8 +5,8 @@ from analytics.nfl_data_loader import (
     add_home_indicator,
     add_rolling_point_diff,
 )
-from features import build_features
-from model import train_model
+from analytics.features import build_features
+from analytics.model import train_model
 
 print("TRAIN.PY IS RUNNING")
 

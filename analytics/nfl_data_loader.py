@@ -1,11 +1,28 @@
-import nfl_data_py as nfl_data
+from datetime import date
+
 import pandas as pd
 
 
-def load_nfl_games():
-    # Load NFL game data
-    games = nfl_data.import_schedules([2023])
-    return games
+NFLVERSE_SCHEDULES_URL = (
+    "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+)
+
+
+def load_nfl_schedules(seasons):
+    """Load selected seasons from nflverse's maintained public schedule file."""
+    schedules = pd.read_csv(NFLVERSE_SCHEDULES_URL)
+    return schedules[schedules["season"].isin(seasons)].copy()
+
+
+def get_recent_nfl_seasons(today=None):
+    today = today or date.today()
+    current_season = today.year - 1 if today.month <= 2 else today.year
+    return list(range(current_season - 2, current_season + 1))
+
+
+def load_nfl_games(today=None):
+    games = load_nfl_schedules(get_recent_nfl_seasons(today))
+    return games.dropna(subset=["home_score", "away_score"]).copy()
 
 
 def home_team_win(df):
@@ -15,16 +32,13 @@ def home_team_win(df):
 
 
 def add_team_win_pct(df):
-    # Count wins per team
-    team_wins = df.groupby('home_team')['home_win'].sum()
+    home_wins = df.groupby('home_team')['home_win'].sum()
+    away_wins = df.assign(away_win=(1 - df['home_win'])).groupby('away_team')['away_win'].sum()
 
-    # Count total games per team
-    team_games = df['home_team'].value_counts()
-
-    # Compute win percentage
+    team_wins = home_wins.add(away_wins, fill_value=0)
+    team_games = df['home_team'].value_counts().add(df['away_team'].value_counts(), fill_value=0)
     win_pct = team_wins / team_games
 
-    # Create new columns for home and away win percentages
     df['home_win_pct'] = df['home_team'].map(win_pct)
     df['away_win_pct'] = df['away_team'].map(win_pct)
 

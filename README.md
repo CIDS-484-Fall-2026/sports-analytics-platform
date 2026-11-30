@@ -36,7 +36,7 @@ These features capture team strength, momentum, and basic game context.
 ---
 
 ## **Tech Stack**
-**ML & Data:** Python, scikit‑learn, pandas, nfl_data_py  
+**ML & Data:** Python, scikit‑learn, pandas, nflverse schedule data
 **Backend:** FastAPI, Uvicorn  
 **Frontend:** React 19, Create React App\
 **Tools:** VS Code, GitHub 
@@ -102,7 +102,9 @@ For a full Mermaid diagram of the frontend, backend, analytics pipeline, model,
 and request flows, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ### **1. Load Data**  
-Pull NFL schedules and scores using `nfl_data_py`.
+Pull NFL schedules and scores from nflverse's public schedule data. The model
+uses the current NFL season and the two seasons before it, excluding games
+without final scores.
 
 ### **2. Build Features**  
 Add win percentages, rolling averages, score differences, and home‑field flags.
@@ -111,7 +113,7 @@ Add win percentages, rolling averages, score differences, and home‑field flags
 Run:
 
 ```
-py -3.11 analytics/train.py
+py -3.11 -m analytics.train
 ```
 
 This creates `nfl_model.pkl`.
@@ -176,8 +178,8 @@ To run the complete dashboard on your own machine, install:
 - **Node.js and npm** for the frontend. The project does not pin a Node.js
   version; use a current Node.js LTS release.
 - **Git** to clone the project and a modern web browser.
-- An internet connection so the backend can retrieve NFL schedule data using
-  `nfl_data_py`.
+- An internet connection so the backend can retrieve schedule data from
+  nflverse.
 
 The frontend uses **React `^19.3.0`** and Create React App (`react-scripts`
 5.0.1). Install its locked dependencies with `npm ci`.
@@ -216,7 +218,7 @@ Install the required Python packages:
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install fastapi uvicorn nfl_data_py pandas scikit-learn joblib
+python -m pip install fastapi uvicorn pandas scikit-learn joblib
 ```
 
 Start the API from the project root and leave this terminal running:
@@ -233,10 +235,10 @@ to train it for a normal run. To train or recreate the model, use the activated
 Python environment from the project root:
 
 ```bash
-py -3.11 analytics/train.py
+py -3.11 -m analytics.train
 ```
 
-On macOS or Linux, run `python3.11 analytics/train.py` instead.
+On macOS or Linux, run `python3.11 -m analytics.train` instead.
 
 ### **3. Install and start the frontend**
 
@@ -257,4 +259,11 @@ the `frontend` directory:
 ```bash
 npm test
 npm run build
+```
+
+To run every Python and React unit test from the project root, double-click
+[`run-tests.bat`](./run-tests.bat) or run:
+
+```bat
+run-tests.bat
 ```

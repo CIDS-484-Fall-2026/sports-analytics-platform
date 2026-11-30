@@ -1,9 +1,9 @@
-"""Current NFL schedule retrieval backed by the project's nfl_data_py source."""
+"""Current NFL schedule retrieval backed by nflverse schedule data."""
 
 from datetime import date, datetime
 from time import monotonic
 
-import nfl_data_py as nfl_data
+from analytics.nfl_data_loader import load_nfl_schedules
 
 
 _SCHEDULE_CACHE_SECONDS = 6 * 60 * 60
@@ -16,7 +16,7 @@ def load_season_schedule(season):
     if cached and monotonic() - cached[0] < _SCHEDULE_CACHE_SECONDS:
         return cached[1]
 
-    schedule = nfl_data.import_schedules([season])
+    schedule = load_nfl_schedules([season])
     _schedule_cache[season] = (monotonic(), schedule)
     return schedule
 

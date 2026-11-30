@@ -11,6 +11,13 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
+/*
+ * Tests: GameTicker renders every returned current-week matchup.
+ * Expected output: CAR @ GB and BAL @ BUF appear twice for the animated
+ * duplicate track, and the region is no longer busy.
+ * Why: users need to see all games for the week, while the duplicate track
+ * keeps a multi-game ticker visually continuous.
+ */
 test("renders all current-week games from the schedule response", async () => {
   jest.spyOn(global, "fetch").mockResolvedValue(
     response([
@@ -29,6 +36,12 @@ test("renders all current-week games from the schedule response", async () => {
   );
 });
 
+/*
+ * Tests: GameTicker exposes loading and empty states to assistive technology.
+ * Expected output: it first announces "Loading...", then announces that no
+ * games are scheduled after an empty successful response resolves.
+ * Why: screen-reader users need clear feedback while data is loading or absent.
+ */
 test("announces loading and empty schedule states", async () => {
   let resolveResponse;
   jest.spyOn(global, "fetch").mockReturnValue(
@@ -46,6 +59,14 @@ test("announces loading and empty schedule states", async () => {
   expect(screen.getByRole("status")).toHaveTextContent("No NFL games are scheduled this week.");
 });
 
+/*
+ * Tests: an unsuccessful schedule request shows an alert and the Retry action
+ * performs a second successful request.
+ * Expected output: a "Could not load..." alert is shown first; after Retry,
+ * CAR @ GB appears and replaces the error.
+ * Why: backend/network outages should be understandable and recoverable without
+ * reloading the entire dashboard.
+ */
 test("shows a retryable error when the schedule cannot be loaded", async () => {
   jest.spyOn(global, "fetch")
     .mockResolvedValueOnce(response([], false))

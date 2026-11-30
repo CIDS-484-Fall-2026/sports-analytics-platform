@@ -26,9 +26,9 @@ flowchart LR
     end
 
     subgraph Analytics["Analytics and model"]
-        Loader[analytics/nfl_data_loader.py<br/>2023 schedule and features]
+        Loader[analytics/nfl_data_loader.py<br/>Three most recent seasons]
         Model[analytics/nfl_model.pkl<br/>Trained classifier]
-        NFLverse[nfl_data_py / nflverse]
+        NFLverse[Official nflverse schedule CSV]
     end
 
     Browser -->|opens| Root
@@ -53,7 +53,7 @@ flowchart LR
 
     PredictRoute --> ModelLogic
     ModelLogic -->|load and prepare games| Loader
-    Loader -->|load 2023 schedules| NFLverse
+    Loader -->|load three seasons of completed games| NFLverse
     ModelLogic -->|predict using features| Model
     ModelLogic -->|team names and probability| PredictRoute
     PredictRoute -->|prediction JSON or error JSON| Prediction
@@ -70,7 +70,7 @@ sequenceDiagram
     participant API as FastAPI main.py
     participant Schedule as schedule.py
     participant Cache as Season cache
-    participant NFLverse as nfl_data_py
+    participant NFLverse as nflverse schedule CSV
 
     User->>Ticker: Open dashboard
     Ticker->>API: GET /nfl/current-week
