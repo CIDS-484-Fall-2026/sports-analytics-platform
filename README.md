@@ -49,6 +49,7 @@ Project milestone videos:
 
 - [Milestone 1](https://youtu.be/Wqn1CApZlu8)
 - [Milestone 2](https://youtu.be/Nl2JEWxRAVQ)
+- [Milestone 3](https://www.youtube.com/watch?v=w-oUB8RshzI)
 
 ## Technology and architecture
 
