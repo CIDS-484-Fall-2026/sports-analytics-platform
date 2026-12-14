@@ -880,3 +880,212 @@
     display: none;
   }
 }
+
+/* Keep the theme control in the dashboard's upper-right corner. */
+.dashboard__content {
+  position: relative;
+}
+
+.theme-picker {
+  position: absolute;
+  top: 12px;
+  right: 0;
+  z-index: 2;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.theme-picker:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.theme-picker:focus-within {
+  outline: 3px solid var(--color-accent-soft);
+  outline-offset: 3px;
+}
+
+.theme-picker__icon {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+.theme-picker__icon circle {
+  fill: var(--color-surface);
+}
+
+.theme-picker__select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+/* Alternate palettes. The original green look remains the default. */
+.dashboard[data-theme="dark"] {
+  --color-page: #101114;
+  --color-text: #f1f1f4;
+  --color-muted: #a6a7b2;
+  --color-accent: #a9b2c3;
+  --color-border: rgba(180, 185, 200, 0.2);
+  --color-surface: #202127;
+  --color-accent-soft: rgba(180, 185, 200, 0.5);
+}
+
+.dashboard[data-theme="light"] {
+  --color-page: #eef2f5;
+  --color-text: #202b36;
+  --color-muted: #596978;
+  --color-accent: #247b55;
+  --color-border: rgba(41, 65, 83, 0.2);
+  --color-surface: #ffffff;
+  --color-accent-soft: rgba(36, 123, 85, 0.4);
+}
+
+.dashboard[data-theme="red"] {
+  --color-page: #1b1113;
+  --color-text: #f8eeee;
+  --color-muted: #c7aeb1;
+  --color-accent: #f07878;
+  --color-border: rgba(232, 135, 135, 0.22);
+  --color-surface: #2b1a1d;
+  --color-accent-soft: rgba(240, 120, 120, 0.45);
+}
+
+.dashboard[data-theme="blue"] {
+  --color-page: #101720;
+  --color-text: #edf4fb;
+  --color-muted: #aab9ca;
+  --color-accent: #69b7f2;
+  --color-border: rgba(130, 174, 210, 0.22);
+  --color-surface: #1c2937;
+  --color-accent-soft: rgba(105, 183, 242, 0.45);
+}
+
+.dashboard[data-theme="purple"] {
+  --color-page: #181321;
+  --color-text: #f3effa;
+  --color-muted: #b9accb;
+  --color-accent: #c49af2;
+  --color-border: rgba(191, 157, 225, 0.22);
+  --color-surface: #282035;
+  --color-accent-soft: rgba(196, 154, 242, 0.45);
+}
+
+.dashboard[data-theme="light"] .prediction-widget,
+.dashboard[data-theme="light"] .prediction-history-widget,
+.dashboard[data-theme="light"] .team-trend {
+  color: var(--color-text);
+  background: linear-gradient(145deg, #ffffff, #e3eaf0);
+  box-shadow: 0 18px 48px rgba(34, 52, 68, 0.12);
+}
+
+.dashboard[data-theme="light"] .game-ticker {
+  color: #334454;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.dashboard[data-theme="light"] .game-ticker__message,
+.dashboard[data-theme="light"] .prediction-widget__title,
+.dashboard[data-theme="light"] .prediction-result__team,
+.dashboard[data-theme="light"] .prediction-comparison__title,
+.dashboard[data-theme="light"] .prediction-history__title,
+.dashboard[data-theme="light"] .team-trend__title,
+.dashboard[data-theme="light"] .team-trend__opponent {
+  color: #202b36;
+}
+
+.dashboard[data-theme="light"] .prediction-field__label,
+.dashboard[data-theme="light"] .prediction-comparison__detail,
+.dashboard[data-theme="light"] .prediction-history__clear,
+.dashboard[data-theme="light"] .team-trend__select-label,
+.dashboard[data-theme="light"] .team-trend__season,
+.dashboard[data-theme="light"] .team-trend__message {
+  color: #596978;
+}
+
+.dashboard[data-theme="light"] .prediction-field__select,
+.dashboard[data-theme="light"] .prediction-field__input,
+.dashboard[data-theme="light"] .team-trend__select {
+  color: #202b36;
+  background: #f8fafb;
+  border-color: #bdcbd6;
+}
+
+.dashboard[data-theme="light"] .prediction-result,
+.dashboard[data-theme="light"] .prediction-history__select {
+  background: rgba(222, 232, 240, 0.7);
+  border-color: rgba(41, 65, 83, 0.17);
+}
+
+.dashboard {
+  --color-surface: #19231f;
+  --color-accent-soft: rgba(104, 214, 159, 0.45);
+}
+
+.dashboard[data-theme="light"] {
+  color-scheme: light;
+}
+
+.dashboard[data-theme="dark"],
+.dashboard[data-theme="red"],
+.dashboard[data-theme="blue"],
+.dashboard[data-theme="purple"] {
+  color-scheme: dark;
+}
+
+.dashboard[data-theme="light"] .prediction-history__matchup,
+.dashboard[data-theme="light"] .prediction-history__time,
+.dashboard[data-theme="light"] .prediction-history__empty,
+.dashboard[data-theme="light"] .team-trend__date,
+.dashboard[data-theme="light"] .team-trend__diff {
+  color: #596978;
+}
+
+/* Place prediction history beneath Recent performance in the dashboard grid. */
+.dashboard__widgets {
+  grid-template-areas:
+    "prediction recent"
+    "prediction history";
+  grid-template-rows: auto auto;
+}
+
+.dashboard__form,
+.dashboard__trend {
+  display: contents;
+}
+
+.prediction-widget {
+  grid-area: prediction;
+  align-self: start;
+}
+
+.team-trend {
+  grid-area: recent;
+}
+
+.prediction-history-widget {
+  grid-area: history;
+  margin-top: 0;
+}
+
+@media (max-width: 800px) {
+  .dashboard__widgets {
+    grid-template-areas:
+      "prediction"
+      "recent"
+      "history";
+    grid-template-rows: auto auto auto;
+  }
+}
