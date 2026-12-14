@@ -30,6 +30,7 @@ function App() {
     <div className="dashboard" data-theme={theme}>
       <GameTicker />
       <main className="dashboard__content">
+<<<<<<< HEAD
         <label className="theme-picker">
           <svg className="theme-picker__icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.7-3.8c-.6-.7-.1-1.8.9-1.8H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z" />
@@ -58,6 +59,15 @@ function App() {
           </div>
 
         </div>
+=======
+        {/* Introduce the dashboard and explain what the prediction tool does. */}
+        <p className="dashboard__eyebrow">Game-day insights</p>
+        <h1 className="dashboard__title">NFL Prediction Dashboard</h1>
+        <p className="dashboard__subtitle">
+          Compare two teams and explore the model’s projected win probability.
+        </p>
+        {/* Keep the main widgets together in a responsive, draggable layout. */}
+>>>>>>> 9328c0ed70b995ee14687483e9c483f699932559
         <div className="dashboard__widgets">
           <div className="dashboard__form">
             <PredictionForm />
