@@ -1,5 +1,6 @@
 import PredictionForm from "./PredictionForm";
 import GameTicker from "./GameTicker";
+import TeamTrend from "./TeamTrend";
 import "./App.css";
 
 function App() {
@@ -14,9 +15,14 @@ function App() {
         <p className="dashboard__subtitle">
           Compare two teams and explore the model’s projected win probability.
         </p>
-        {/* Keep the prediction form centered and sized for the page. */}
-        <div className="dashboard__form">
-          <PredictionForm />
+        {/* Keep the main widgets together in a responsive, draggable layout. */}
+        <div className="dashboard__widgets">
+          <div className="dashboard__form">
+            <PredictionForm />
+          </div>
+          <div className="dashboard__trend">
+            <TeamTrend />
+          </div>
         </div>
       </main>
     </div>

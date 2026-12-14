@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from backend.nfl_model import predict_nfl_game
 from backend.schedule import get_current_week_schedule
+from backend.team_form import get_team_recent_form
 import warnings
 
 app = FastAPI()
@@ -32,4 +33,15 @@ def get_current_week_games():
         raise HTTPException(
             status_code=503,
             detail="The NFL schedule is temporarily unavailable.",
+        ) from error
+
+
+@app.get("/nfl/team-form")
+def get_team_form(team: str):
+    try:
+        return get_team_recent_form(team)
+    except Exception as error:
+        raise HTTPException(
+            status_code=503,
+            detail="Recent NFL team results are temporarily unavailable.",
         ) from error
