@@ -10,7 +10,7 @@
 
 /* Style the heading and keep its text comfortably readable. */
 .dashboard__content {
-  width: min(100%, 760px);
+  width: min(100%, 1120px);
   margin: 0 auto;
   padding-top: 56px;
   text-align: center;
@@ -42,7 +42,19 @@
 }
 
 .dashboard__form {
-  width: min(100%, 520px);
+  min-width: 0;
+}
+
+.dashboard__trend {
+  min-width: 0;
+  text-align: left;
+}
+
+.dashboard__widgets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
   margin: 0 auto;
 }
 
@@ -430,6 +442,26 @@
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.035);
 }
 
+.prediction-history-widget,
+.team-trend {
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.prediction-history-widget:active,
+.team-trend:active {
+  cursor: grabbing;
+}
+
+.prediction-history-widget--dragging,
+.team-trend--dragging {
+  z-index: 1;
+  border-color: rgba(104, 214, 159, 0.44);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.38);
+}
+
 .prediction-history__header {
   display: flex;
   align-items: center;
@@ -513,6 +545,218 @@
   font-size: 0.72rem;
 }
 
+.team-trend {
+  padding: 24px;
+  color: var(--color-text);
+  background: linear-gradient(145deg, rgba(27, 40, 37, 0.98), rgba(20, 30, 28, 0.98));
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2), inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.team-trend__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.team-trend__eyebrow {
+  margin: 0 0 5px;
+  color: var(--color-accent);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.team-trend__title {
+  margin: 0;
+  color: #f4f8f6;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+}
+
+.team-trend__select-label {
+  display: grid;
+  min-width: min(100%, 230px);
+  gap: 6px;
+  color: #c3d0ca;
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.team-trend__select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  color: #f3f7f5;
+  background: #111b19;
+  border: 1px solid #344640;
+  border-radius: 9px;
+}
+
+.team-trend__select:focus-visible,
+.team-trend__retry:focus-visible {
+  outline: 3px solid rgba(104, 214, 159, 0.45);
+  outline-offset: 3px;
+}
+
+.team-trend__description {
+  margin: 14px 0 18px;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.team-trend__season {
+  margin: 0 0 12px;
+  color: #c3d0ca;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.team-trend__message {
+  margin: 16px 0 0;
+  color: #c3d0ca;
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.team-trend__error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 13px;
+  color: #ffd2d0;
+  background: rgba(119, 43, 41, 0.28);
+  border: 1px solid rgba(239, 117, 109, 0.34);
+  border-radius: 10px;
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.team-trend__retry {
+  padding: 6px 11px;
+  color: #10251c;
+  background: var(--color-accent);
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.team-trend__games {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 13px;
+  list-style: none;
+}
+
+.team-trend__game {
+  display: grid;
+  grid-template-columns: minmax(84px, 1fr) minmax(80px, 2fr) 28px 42px;
+  align-items: center;
+  gap: 12px;
+}
+
+.team-trend__game-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.team-trend__opponent {
+  color: #f0f5f2;
+  font-size: 0.81rem;
+  font-weight: 700;
+}
+
+.team-trend__date {
+  color: #9eaaa5;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.team-trend__bar {
+  position: relative;
+  display: block;
+  height: 12px;
+  background: #23312b;
+  border-radius: 99px;
+}
+
+.team-trend__bar::after {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 1px;
+  height: 18px;
+  background: rgba(237, 244, 240, 0.65);
+  content: "";
+}
+
+.team-trend__bar-fill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 99px;
+}
+
+.team-trend__bar-fill--positive {
+  background: linear-gradient(90deg, #39b877, #8de5b5);
+}
+
+.team-trend__bar-fill--negative {
+  background: linear-gradient(90deg, #eb766d, #d6535c);
+}
+
+.team-trend__result {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.team-trend__result--w {
+  color: #9ce8bd;
+  background: rgba(57, 184, 119, 0.17);
+}
+
+.team-trend__result--l {
+  color: #ffaaa5;
+  background: rgba(214, 83, 92, 0.17);
+}
+
+.team-trend__result--t {
+  color: #d3ded9;
+  background: rgba(157, 184, 171, 0.17);
+}
+
+.team-trend__diff {
+  color: #d3ded9;
+  font-size: 0.79rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.team-trend__legend {
+  display: flex;
+  justify-content: space-between;
+  margin: 9px 80px 0 30%;
+  color: #89978f;
+  font-size: 0.68rem;
+}
+
 /* Bring new prediction results into view with a subtle fade and rise. */
 @keyframes result-enter {
   from {
@@ -530,6 +774,13 @@
 @keyframes ticker-scroll {
   to {
     transform: translateX(-50%);
+  }
+}
+
+/* Keep the cards comfortably readable before switching to a single column. */
+@media (max-width: 800px) {
+  .dashboard__widgets {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -561,6 +812,35 @@
   .prediction-history-widget {
     padding: 20px 16px;
     border-radius: 16px;
+  }
+
+  .team-trend {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .team-trend__header {
+    align-items: flex-start;
+  }
+
+  .team-trend__select-label {
+    min-width: 0;
+    width: 52%;
+  }
+
+  .team-trend__game {
+    grid-template-columns: minmax(72px, 1fr) minmax(50px, 1.3fr) 26px 34px;
+    gap: 8px;
+  }
+
+  .team-trend__game-info {
+    display: grid;
+    gap: 3px;
+  }
+
+  .team-trend__legend {
+    margin-right: 68px;
+    margin-left: 32%;
   }
 
   .prediction-result {

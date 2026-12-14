@@ -42,6 +42,31 @@ test("renders prediction history as a separate widget", () => {
 });
 
 /*
+ * Tests: prediction history uses the same pointer-drag interaction as the
+ * prediction card.
+ * Expected output: dragging translates the history widget and releasing clears
+ * its dragging state.
+ * Why: users should be able to reposition the history widget independently.
+ */
+test("drags the prediction history widget", () => {
+  render(<PredictionForm />);
+
+  const historyWidget = screen.getByRole("region", {
+    name: "Prediction history",
+  });
+  fireEvent.mouseDown(historyWidget, { clientX: 50, clientY: 70 });
+  fireEvent.mouseMove(historyWidget, { clientX: 70, clientY: 100 });
+
+  expect(historyWidget).toHaveStyle({
+    transform: "translate(20px, 30px)",
+  });
+  expect(historyWidget).toHaveClass("prediction-history-widget--dragging");
+
+  fireEvent.mouseUp(historyWidget);
+  expect(historyWidget).not.toHaveClass("prediction-history-widget--dragging");
+});
+
+/*
  * Tests: a successful prediction maps abbreviations to names/logos and displays
  * the returned probability.
  * Expected output: Rams/Cardinals logos and full labels appear, a progress bar

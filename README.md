@@ -29,6 +29,9 @@ React dashboard.
 - **Current-week game ticker:** View schedule matchups with dates and kickoff
   times. Schedule data comes from nflverse; the backend caches it for up to six
   hours. An internet connection is required to retrieve schedule data.
+- **Team form:** Compare a team's point differential across its five latest
+  completed regular-season or postseason games in the current NFL season.
+  Results are derived from nflverse final scores.
 - **NFL model pipeline:** Load historical schedules and scores, engineer team
   win percentage, home-field, and rolling point-differential features, and
   train a logistic regression model.
@@ -131,6 +134,8 @@ backend running while using it.
 
 - `GET /nfl/predict?team1=Packers&team2=Bears` returns a prediction.
 - `GET /nfl/current-week` returns the current upcoming schedule week.
+- `GET /nfl/team-form?team=GB` returns up to five recent completed game
+  results, including the opponent, score, outcome, and point differential.
 - `GET /docs` opens the interactive FastAPI documentation.
 
 Example prediction response:

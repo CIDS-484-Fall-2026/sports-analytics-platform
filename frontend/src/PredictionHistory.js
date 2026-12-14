@@ -1,13 +1,43 @@
+import { useState } from "react";
 import { TEAMS } from "./teams";
 
 const getTeam = (teamValue) =>
   TEAMS.find((team) => team.abbr === teamValue || team.name === teamValue);
 
 function PredictionHistory({ history, onClear, onSelect }) {
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+
+  const startDrag = (event) => {
+    setDragging(true);
+    setOffset({
+      x: event.clientX - pos.x,
+      y: event.clientY - pos.y,
+    });
+  };
+
+  const onDrag = (event) => {
+    if (!dragging) return;
+    setPos({
+      x: event.clientX - offset.x,
+      y: event.clientY - offset.y,
+    });
+  };
+
+  const stopDrag = () => {
+    setDragging(false);
+  };
+
   return (
     <section
-      className="prediction-history-widget"
+      className={`prediction-history-widget${dragging ? " prediction-history-widget--dragging" : ""}`}
       aria-labelledby="prediction-history-title"
+      onMouseDown={startDrag}
+      onMouseMove={onDrag}
+      onMouseUp={stopDrag}
+      onMouseLeave={stopDrag}
+      style={{ transform: `translate(${pos.x}px, ${pos.y}px)` }}
     >
       <div className="prediction-history__header">
         <h3 className="prediction-history__title" id="prediction-history-title">
